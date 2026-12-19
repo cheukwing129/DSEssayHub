@@ -213,9 +213,16 @@ for (const [id, guide] of Object.entries(outlines)) {
 assert.equal(genres.size,4);
 console.log('已核對精讀示例段號、引文及全文覆蓋。');
 
-for (const id of [1,59,82,87,80,81,83,76,77,78,79,72,73,74,75,68,69,70,71]) assert.ok(outlines[id]?.review);
-for (const q of questions.filter(q => ['2023','2024','2025','2026'].includes(String(q.year)) && q.subject === '中文')) {
+for (const id of [1,59,82,87,80,81,83,76,77,78,79,72,73,74,75,68,69,70,71,64,65,66,67]) assert.ok(outlines[id]?.review);
+for (const q of questions.filter(q => ['2022','2023','2024','2025','2026'].includes(String(q.year)) && q.subject === '中文')) {
   for (const id of q.relatedArticleIds) assert.ok(outlines[id]?.review, '欠缺精讀 ' + id);
+}
+const pictureQuestion = questions.find(q => q.year === '2022' && q.subject === '中文' && q.questionNumber === 'Q2');
+const reading2022 = read('index.html').split('id="reading-2022"')[1].split('</section>')[0];
+assert.ok(reading2022.includes(pictureQuestion.questionFull));
+assert.ok(reading2022.includes('src="' + pictureQuestion.imagePath + '"'));
+for (const id of pictureQuestion.relatedArticleIds) {
+  assert.ok(reading2022.includes('id=' + id + '&amp;outline=1'));
 }
 for (const id of Object.keys(outlines).map(Number)) {
   assert.ok(read('index.html').includes('id='+id+'&amp;outline=1'));
