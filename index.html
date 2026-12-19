@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="assets/illustrations/card-illustrations.css?v=20261013">
   <link rel="icon" type="image/png" href="/assets/brand/favicon.png?v=20261012-original">
   <meta name="theme-color" content="#FFF8EB">
+<link rel="stylesheet" href="learning.css">
 </head>
 <body>
 <a class="skip-link" href="#mainContent">跳至主要內容</a>
@@ -63,9 +64,9 @@
         <p class="hero-kicker">香港中學文憑試（DSE）中國語文科・寫作卷</p>
         <h1>讀懂範文，<br>寫出好文章。</h1>
         <p class="hero-desc">
-          由歷屆寫作題目出發，閱讀學生優秀範文，理解立意、選材與寫作手法。結合逐段點評及審題分析，把閱讀所得化為自己的寫作能力。
+          從歷屆試題出發，比較同題範文，細讀每一段的寫法。
         </p>
-        <div class="hero-actions">
+        <form class="study-controls home-find" action="search.html"><input type="search" aria-label="搜尋題目、範文或手法" name="q" placeholder="試搜「2026 論說文」或「伏筆」" required><button>搜尋</button></form><div class="hero-actions">
           <a class="btn btn-primary" href="questions.html">按年份找題目 <span aria-hidden="true">→</span></a>
           <a class="btn btn-secondary" href="genre-list.html">按文體讀範文</a>
           <a class="btn btn-secondary" href="questions.html?subject=literature">中國文學科</a>
@@ -156,6 +157,7 @@
 </footer>
 
 <script src="site.js"></script>
+<script src="storage.js"></script><script src="learning.js"></script><script>EssayStudy.home()</script>
 <script src="main.js"></script>
 </body>
 </html>

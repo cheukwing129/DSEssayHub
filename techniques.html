@@ -92,6 +92,7 @@
   <link rel="stylesheet" href="ui-refresh.css?v=20261012">
   <link rel="icon" type="image/png" href="/assets/brand/favicon.png?v=20261012-original">
   <meta name="theme-color" content="#FFF8EB">
+<link rel="stylesheet" href="learning.css">
 </head>
 <body>
 <a class="skip-link" href="#mainContent">跳至主要內容</a>
@@ -149,6 +150,7 @@
 </footer>
 
 <script src="site.js"></script>
+<script src="learning.js"></script>
 <script>
 
   const gridEl = document.getElementById('techniqueGrid');
@@ -191,6 +193,7 @@
           <span class="technique-category-tag">${esc(technique.category)}</span>
         </div>
         <p class="technique-description">${esc(technique.description || '')}</p>
+        <button type="button" class="study-action" data-example="${esc(technique.id)}">讀範文實例 →</button>
       </div>
     `;
   }
@@ -213,9 +216,15 @@
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     targetEl.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'center' });
     targetEl.classList.add('is-target');
+    if(params.has('examples'))targetEl.querySelector('[data-example]').click();
     targetEl.addEventListener('animationend', () => targetEl.classList.remove('is-target'), { once: true });
   }
 
+  gridEl.addEventListener('click',event=>{
+    const id=event.target.closest('[data-example]')?.dataset.example;
+    const technique=allTechniques.find(t=>t.id===id);
+    if(technique)EssayStudy.examples(technique);
+  });
   function render() {
     const filtered = currentCategory
       ? allTechniques.filter(t => t.category === currentCategory)
