@@ -82,7 +82,7 @@ window.EssayStudy = (() => {
   function compare(q,items){
     const box=modal(source(q)+'　同題比較');
     box.innerHTML=`<p>${e(q.questionFull)}</p><p class="study-hint">選兩至三篇，看看作者如何用不同材料回應同一個題眼。</p>
-      ${items.map((a,i)=>`<label class="study-pick"><input type="checkbox" value="${a.id}" ${i<2?'checked':''}><span><b>篇章 ${a.id}</b>　${e(a.summary)}</span></label>`).join('')}
+      ${items.map((a,i)=>`<label class="study-pick"><input type="checkbox" value="${a.id}" ${i<2?'checked':''}><span><b>篇章 ${a.id}</b>${DSEHub.featureLine(a)}${e(a.summary)}</span></label>`).join('')}
       <div class="study-controls"><button type="button">比較所選篇章</button><span role="status"></span></div><div class="study-result"></div>`;
     const result=box.lastElementChild, status=box.querySelector('[role=status]');
     const inputs=[...box.querySelectorAll('input')];
@@ -105,7 +105,7 @@ window.EssayStudy = (() => {
         const books=await Promise.all(selected.map(a=>read(a.file)));
         if(current!==version)return;
         const rows=[
-          ['選材與立意',(_,a)=>e(a.summary)],
+          ['選材與立意',(_,a)=>DSEHub.featureLine(a)+e(a.summary)],
           ['開首',b=>excerpt(b,0)],
           ['行文脈絡',b=>b.paragraphs.map((p,i)=>p.comment?`<p><a href="${article(b.id,i)}">第 ${i+1} 段</a>　${e(p.comment)}</p>`:'').join('')],
           ['收結與點題',b=>excerpt(b,b.paragraphs.length-1)],
@@ -204,7 +204,7 @@ window.EssayStudy = (() => {
   }
   function home(){
     const holder=document.querySelector('.hero-actions');
-    holder.insertAdjacentHTML('afterend','<div class="study-controls"><button type="button" id="bank">主題素材庫</button><a href="techniques.html">手法實例</a></div>');
+    holder.insertAdjacentHTML('afterend','<div class="study-controls"><a href="questions.html?view=overview">歷屆試題總覽</a><button type="button" id="bank">主題素材庫</button><a href="techniques.html">手法實例</a></div>');
     document.querySelector('#bank').onclick=materials;
     readingLists(holder).catch(()=>holder.insertAdjacentHTML('afterend','<p>清單暫時未能載入。</p>'));
     const last=DSEHub.storage.readObject('essayLast');

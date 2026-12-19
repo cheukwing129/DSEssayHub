@@ -67,6 +67,11 @@
   };
 
   global.DSEHub = global.DSEHub || {};
+  global.DSEHub.featureLine = article => {
+    const f=article?.features;
+    if(!f)return '';
+    return `<span class="feature-line"><strong>${escapeHtml(f.detail)}</strong><span>${escapeHtml(f.structure)}</span><span>仿寫·${escapeHtml(f.practice)}</span></span>`;
+  };
   global.DSEHub.escapeHtml = escapeHtml;
   global.DSEHub.nameById = nameById;
   global.DSEHub.questionTextByKey = questionTextByKey;

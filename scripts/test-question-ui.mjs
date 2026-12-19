@@ -174,3 +174,20 @@ assert.ok(siteJs.includes("event.key === 'Escape'"));
 assert.ok(siteJs.includes("link.setAttribute('aria-current', 'page')"));
 
 console.log('question and study-flow UI tests passed');
+
+// Check every indexed essay and topic, including the practice paper and literature.
+studyContext.EssayStudy = EssayStudy;
+vm.runInNewContext(read('overview.js'), studyContext);
+for (const a of articles) {
+  const f = a.features;
+  assert.ok(f?.detail && f.material && f.structure, '缺少範文特色 ' + a.id);
+  assert.ok(['入門','進階','挑戰'].includes(f.practice));
+  assert.ok(globalThis.DSEHub.featureLine(a).includes(f.detail));
+}
+for (const q of questions) {
+  assert.ok(studyContext.window.ExamOverview.label(q));
+  const link = new URL(EssayStudy.link(q), 'https://example.test/');
+  assert.equal(link.searchParams.get('year'), String(q.year));
+  assert.equal(link.searchParams.get('question'), q.questionNumber);
+  assert.equal(link.searchParams.has('subject'), String(q.year).startsWith('文學'));
+}

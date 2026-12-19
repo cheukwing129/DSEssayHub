@@ -1,6 +1,7 @@
 [
   {
     "id": 1,
+    "features": {"material": "校園", "detail": "小提琴二重奏", "structure": "今昔交錯", "practice": "挑戰"},
     "file": "data/articles/article_01.json",
     "genre": "narrative",
     "relatedQuestions": [
@@ -18,6 +19,7 @@
   },
   {
     "id": 2,
+    "features": {"material": "校園", "detail": "老師誤判剽竊", "structure": "懸念揭示", "practice": "挑戰"},
     "file": "data/articles/article_02.json",
     "genre": "narrative",
     "relatedQuestions": [
@@ -35,6 +37,7 @@
   },
   {
     "id": 3,
+    "features": {"material": "家庭", "detail": "外公的故鄉", "structure": "今昔對照", "practice": "進階"},
     "file": "data/articles/article_03.json",
     "genre": "narrative",
     "relatedQuestions": [
@@ -52,6 +55,7 @@
   },
   {
     "id": 4,
+    "features": {"material": "家庭", "detail": "放棄治療", "structure": "觀點轉變", "practice": "進階"},
     "file": "data/articles/article_04.json",
     "genre": "narrative",
     "relatedQuestions": [
@@ -69,6 +73,7 @@
   },
   {
     "id": 5,
+    "features": {"material": "家庭", "detail": "亡夫手稿", "structure": "借物抒情", "practice": "進階"},
     "file": "data/articles/article_05.json",
     "genre": "narrative",
     "relatedQuestions": [
@@ -86,6 +91,7 @@
   },
   {
     "id": 6,
+    "features": {"material": "家庭", "detail": "離鄉與母親", "structure": "觀點轉變", "practice": "進階"},
     "file": "data/articles/article_06.json",
     "genre": "narrative",
     "relatedQuestions": [
@@ -103,6 +109,7 @@
   },
   {
     "id": 7,
+    "features": {"material": "家庭", "detail": "母親的等待", "structure": "片段串連", "practice": "入門"},
     "file": "data/articles/article_07.json",
     "genre": "narrative",
     "relatedQuestions": [
@@ -120,6 +127,7 @@
   },
   {
     "id": 8,
+    "features": {"material": "人生思辨", "detail": "遺憾的價值", "structure": "正反分析", "practice": "進階"},
     "file": "data/articles/article_08.json",
     "genre": "argumentative",
     "relatedQuestions": [
@@ -138,6 +146,7 @@
   },
   {
     "id": 9,
+    "features": {"material": "校園", "detail": "謝師宴", "structure": "場景對照", "practice": "入門"},
     "file": "data/articles/article_09.json",
     "genre": "narrative",
     "relatedQuestions": [
@@ -156,6 +165,7 @@
   },
   {
     "id": 10,
+    "features": {"material": "異地", "detail": "倫敦跨年", "structure": "場景對照", "practice": "入門"},
     "file": "data/articles/article_10.json",
     "genre": "narrative",
     "relatedQuestions": [
@@ -174,6 +184,7 @@
   },
   {
     "id": 11,
+    "features": {"material": "校園", "detail": "最後的演奏會", "structure": "借景抒情", "practice": "進階"},
     "file": "data/articles/article_11.json",
     "genre": "narrative",
     "relatedQuestions": [
@@ -191,6 +202,7 @@
   },
   {
     "id": 12,
+    "features": {"material": "校園", "detail": "畢業合照", "structure": "場景對照", "practice": "入門"},
     "file": "data/articles/article_12.json",
     "genre": "narrative",
     "relatedQuestions": [
@@ -209,6 +221,7 @@
   },
   {
     "id": 13,
+    "features": {"material": "友情", "detail": "舊同學聚會", "structure": "今昔對照", "practice": "進階"},
     "file": "data/articles/article_13.json",
     "genre": "narrative",
     "relatedQuestions": [
@@ -227,6 +240,7 @@
   },
   {
     "id": 14,
+    "features": {"material": "日常生活", "detail": "無手機的一天", "structure": "片段串連", "practice": "入門"},
     "file": "data/articles/article_14.json",
     "genre": "narrative",
     "relatedQuestions": [
@@ -244,6 +258,7 @@
   },
   {
     "id": 15,
+    "features": {"material": "家庭", "detail": "飲茶與花展", "structure": "片段串連", "practice": "入門"},
     "file": "data/articles/article_15.json",
     "genre": "narrative",
     "relatedQuestions": [
@@ -261,6 +276,7 @@
   },
   {
     "id": 16,
+    "features": {"material": "日常生活", "detail": "街頭見聞", "structure": "片段串連", "practice": "入門"},
     "file": "data/articles/article_16.json",
     "genre": "narrative",
     "relatedQuestions": [
@@ -279,6 +295,7 @@
   },
   {
     "id": 17,
+    "features": {"material": "家庭", "detail": "姑婆的團年飯", "structure": "以小見大", "practice": "進階"},
     "file": "data/articles/article_17.json",
     "genre": "narrative",
     "relatedQuestions": [
@@ -298,6 +315,7 @@
   },
   {
     "id": 18,
+    "features": {"material": "社會生活", "detail": "老人院探訪", "structure": "片段串連", "practice": "入門"},
     "file": "data/articles/article_18.json",
     "genre": "narrative",
     "relatedQuestions": [
@@ -317,6 +335,7 @@
   },
   {
     "id": 19,
+    "features": {"material": "校園", "detail": "班際舞蹈", "structure": "一事一悟", "practice": "入門"},
     "file": "data/articles/article_19.json",
     "genre": "narrative",
     "relatedQuestions": [
@@ -334,6 +353,7 @@
   },
   {
     "id": 20,
+    "features": {"material": "校園", "detail": "學生會爭議", "structure": "一事一悟", "practice": "入門"},
     "file": "data/articles/article_20.json",
     "genre": "narrative",
     "relatedQuestions": [
@@ -351,6 +371,7 @@
   },
   {
     "id": 21,
+    "features": {"material": "社會生活", "detail": "視障體驗", "structure": "一事一悟", "practice": "入門"},
     "file": "data/articles/article_21.json",
     "genre": "narrative",
     "relatedQuestions": [
@@ -368,6 +389,7 @@
   },
   {
     "id": 22,
+    "features": {"material": "社會生活", "detail": "探訪獨居長者", "structure": "由人及己", "practice": "進階"},
     "file": "data/articles/article_22.json",
     "genre": "narrative",
     "relatedQuestions": [
@@ -385,6 +407,7 @@
   },
   {
     "id": 23,
+    "features": {"material": "成長抉擇", "detail": "體操與升學", "structure": "內心衝突", "practice": "進階"},
     "file": "data/articles/article_23.json",
     "genre": "narrative",
     "relatedQuestions": [
@@ -402,6 +425,7 @@
   },
   {
     "id": 24,
+    "features": {"material": "成長抉擇", "detail": "性別認同", "structure": "內心衝突", "practice": "進階"},
     "file": "data/articles/article_24.json",
     "genre": "narrative",
     "relatedQuestions": [
@@ -419,6 +443,7 @@
   },
   {
     "id": 25,
+    "features": {"material": "家庭", "detail": "懷孕抉擇", "structure": "內心衝突", "practice": "進階"},
     "file": "data/articles/article_25.json",
     "genre": "narrative",
     "relatedQuestions": [
@@ -436,6 +461,7 @@
   },
   {
   "id": 26,
+  "features": {"material": "家庭", "detail": "奶奶離世", "structure": "今昔交錯", "practice": "挑戰"},
   "file": "data/articles/article_26.json",
   "collection": "extended",
   "sourceType": "文學DSE",
@@ -459,6 +485,7 @@
 },
     {
   "id": 27,
+  "features": {"material": "職場", "detail": "大體美容師", "structure": "內心衝突", "practice": "進階"},
   "file": "data/articles/article_27.json",
   "collection": "extended",
   "sourceType": "文學DSE",
@@ -481,6 +508,7 @@
 },
   {
   "id": 28,
+  "features": {"material": "家庭", "detail": "升學與母愛", "structure": "今昔對照", "practice": "進階"},
   "file": "data/articles/article_28.json",
   "collection": "extended",
   "sourceType": "文學DSE",
@@ -499,6 +527,7 @@
 },
 {
       "id": 29,
+      "features": {"material": "社會生活", "detail": "送禮與人情", "structure": "分層論述", "practice": "進階"},
       "file": "data/articles/article_29.json",
       "collection": "main",
       "sourceType": "中文DSE",
@@ -510,6 +539,7 @@
     },
     {
       "id": 30,
+      "features": {"material": "社會生活", "detail": "送禮的利弊", "structure": "正反分析", "practice": "進階"},
       "file": "data/articles/article_30.json",
       "collection": "main",
       "sourceType": "中文DSE",
@@ -521,6 +551,7 @@
     },
     {
       "id": 31,
+      "features": {"material": "學習", "detail": "讀書的本質", "structure": "多角度論證", "practice": "挑戰"},
       "file": "data/articles/article_31.json",
       "collection": "main",
       "sourceType": "中文DSE",
@@ -532,6 +563,7 @@
     },
     {
       "id": 32,
+      "features": {"material": "學習", "detail": "閱讀與文明", "structure": "多角度論證", "practice": "挑戰"},
       "file": "data/articles/article_32.json",
       "collection": "main",
       "sourceType": "中文DSE",
@@ -543,6 +575,7 @@
     },
     {
       "id": 33,
+      "features": {"material": "學習", "detail": "讀書與品德", "structure": "多角度論證", "practice": "挑戰"},
       "file": "data/articles/article_33.json",
       "collection": "main",
       "sourceType": "中文DSE",
@@ -554,6 +587,7 @@
     },
     {
       "id": 34,
+      "features": {"material": "人生思辨", "detail": "身邊的敵人", "structure": "界定概念", "practice": "進階"},
       "file": "data/articles/article_34.json",
       "collection": "main",
       "sourceType": "中文DSE",
@@ -565,6 +599,7 @@
     },
     {
       "id": 35,
+      "features": {"material": "友情", "detail": "知己的境界", "structure": "分層論述", "practice": "進階"},
       "file": "data/articles/article_35.json",
       "collection": "main",
       "sourceType": "中文DSE",
@@ -576,6 +611,7 @@
     },
     {
       "id": 36,
+      "features": {"material": "友情", "detail": "知己的條件", "structure": "界定概念", "practice": "進階"},
       "file": "data/articles/article_36.json",
       "collection": "main",
       "sourceType": "中文DSE",
@@ -587,6 +623,7 @@
     },
     {
       "id": 37,
+      "features": {"material": "人生思辨", "detail": "憤怒的兩面", "structure": "正反分析", "practice": "進階"},
       "file": "data/articles/article_37.json",
       "collection": "main",
       "sourceType": "中文DSE",
@@ -598,6 +635,7 @@
     },
     {
       "id": 38,
+      "features": {"material": "文化", "detail": "儒釋道與憤怒", "structure": "多角度論證", "practice": "挑戰"},
       "file": "data/articles/article_38.json",
       "collection": "main",
       "sourceType": "中文DSE",
@@ -609,6 +647,7 @@
     },
     {
       "id": 39,
+      "features": {"material": "文化", "detail": "傳統與創新", "structure": "反駁立論", "practice": "挑戰"},
       "file": "data/articles/article_39.json",
       "collection": "main",
       "sourceType": "中文DSE",
@@ -620,6 +659,7 @@
     },
     {
       "id": 40,
+      "features": {"material": "學習", "detail": "獨學與交流", "structure": "舉例論證", "practice": "入門"},
       "file": "data/articles/article_40.json",
       "collection": "main",
       "sourceType": "中文DSE",
@@ -631,6 +671,7 @@
     },
       {
       "id": 41,
+      "features": {"material": "人生思辨", "detail": "排名與處世", "structure": "界定概念", "practice": "進階"},
       "file": "data/articles/article_41.json",
       "collection": "main",
       "sourceType": "中文DSE",
@@ -642,6 +683,7 @@
     },
     {
       "id": 42,
+      "features": {"material": "人生思辨", "detail": "物質與快樂", "structure": "因果論證", "practice": "入門"},
       "file": "data/articles/article_42.json",
       "collection": "main",
       "sourceType": "中文DSE",
@@ -653,6 +695,7 @@
     },
     {
       "id": 43,
+      "features": {"material": "人生思辨", "detail": "不同年齡的快樂", "structure": "比較論證", "practice": "進階"},
       "file": "data/articles/article_43.json",
       "collection": "main",
       "sourceType": "中文DSE",
@@ -664,6 +707,7 @@
     },
     {
       "id": 44,
+      "features": {"material": "校園", "detail": "書法與義工", "structure": "多事寫人", "practice": "入門"},
       "file": "data/articles/article_44.json",
       "collection": "main",
       "sourceType": "中文DSE",
@@ -675,6 +719,7 @@
     },
     {
       "id": 45,
+      "features": {"material": "社區", "detail": "城中村", "structure": "今昔對照", "practice": "進階"},
       "file": "data/articles/article_45.json",
       "collection": "main",
       "sourceType": "中文DSE",
@@ -686,6 +731,7 @@
     },
     {
       "id": 46,
+      "features": {"material": "社區", "detail": "田野與工廠", "structure": "今昔對照", "practice": "進階"},
       "file": "data/articles/article_46.json",
       "collection": "main",
       "sourceType": "中文DSE",
@@ -697,6 +743,7 @@
     },
     {
       "id": 47,
+      "features": {"material": "校園", "detail": "唐老師與老婦", "structure": "多事寫人", "practice": "入門"},
       "file": "data/articles/article_47.json",
       "collection": "main",
       "sourceType": "中文DSE",
@@ -708,6 +755,7 @@
     },
     {
       "id": 48,
+      "features": {"material": "校園", "detail": "老師踩污球鞋", "structure": "多事寫人", "practice": "入門"},
       "file": "data/articles/article_48.json",
       "collection": "main",
       "sourceType": "中文DSE",
@@ -719,6 +767,7 @@
     },
     {
       "id": 49,
+      "features": {"material": "校園", "detail": "校工與巴士站老婦", "structure": "多事寫人", "practice": "入門"},
       "file": "data/articles/article_49.json",
       "collection": "main",
       "sourceType": "中文DSE",
@@ -730,6 +779,7 @@
     },
     {
       "id": 50,
+      "features": {"material": "校園", "detail": "老師的歷史故事", "structure": "多事寫人", "practice": "入門"},
       "file": "data/articles/article_50.json",
       "collection": "main",
       "sourceType": "中文DSE",
@@ -739,18 +789,19 @@
       "themeConceptIds": ["th02","th04","th07"],
       "summary": "文章透過唐老師以歷史知識教導學生、以故事啟發失意學生，以及不願受不合理工作束縛而離職等事件，描寫他的博學、謙卑、關愛學生和有風骨，抒發作者的敬愛和感激。"
     },
-  {"id":51,"file":"data/articles/article_51.json","collection":"main","sourceType":"中文DSE","genre":"topic","relatedQuestions":[{"year":"2020","subject":"中文","questionNumber":"Q2","title":"微笑以對"}],"wordCount":1569,"themeConceptIds":["th01","th04","th13"],"summary":"文章以人生跨欄比賽作比喻，從童年受傷、感情失意、失業及面對死亡等人生階段，說明以微笑和積極態度面對困難，能使人從挫折中成長、走出低谷並活得更從容。"},
-    {"id":52,"file":"data/articles/article_52.json","collection":"main","sourceType":"中文DSE","genre":"topic","relatedQuestions":[{"year":"2020","subject":"中文","questionNumber":"Q2","title":"微笑以對"}],"wordCount":1455,"themeConceptIds":["th01","th07","th09"],"summary":"文章以花開花落和人生聚散作線索，回憶畢業後友誼疏遠、父親患腦退化症及晚年與兒女告別等經歷，從無法微笑面對離別到學會釋懷，明白應珍惜當下並以微笑祝福彼此。"},
-    {"id":53,"file":"data/articles/article_53.json","collection":"main","sourceType":"中文DSE","genre":"topic","relatedQuestions":[{"year":"2020","subject":"中文","questionNumber":"Q2","title":"微笑以對"}],"wordCount":1327,"themeConceptIds":["th01","th07","th09"],"summary":"文章以哥哥出國、校園畢業及母親離世三次離別為線索，描寫主角由不理解微笑面對離別，到明白微笑不是無情，而是珍惜回憶、接受聚散無常和祝福對方的成熟態度。"},
-    {"id":54,"file":"data/articles/article_54.json","collection":"main","sourceType":"中文DSE","genre":"topic","relatedQuestions":[{"year":"2020","subject":"中文","questionNumber":"Q2","title":"微笑以對"}],"wordCount":1166,"themeConceptIds":["th02","th04","th13"],"summary":"文章把微笑視為社交場合中的保護面具，認為在職場衝突、個人難過及面對不可靠的人時保持微笑，可以避免不必要的麻煩、保護自己並融入社會，但也流露出對真實情感被掩藏的反思。"},
-    {"id":55,"file":"data/articles/article_55.json","collection":"main","sourceType":"中文DSE","genre":"topic","relatedQuestions":[{"year":"2020","subject":"中文","questionNumber":"Q2","title":"微笑以對"}],"wordCount":1974,"themeConceptIds":["th01","th07","th13"],"summary":"文章透過父親在家庭困境中以微笑安撫年幼的作者，以及作者成年留學遇挫時反過來以微笑安慰父親的經歷，說明微笑能給所愛的人希望，也能給自己繼續前行的勇氣。"},
-    {"id":56,"file":"data/articles/article_56.json","collection":"main","sourceType":"中文DSE","genre":"topic","relatedQuestions":[{"year":"2019","subject":"中文","questionNumber":"Q2","title":"想想別人"}],"wordCount":1500,"themeConceptIds":["th02","th04","th13"],"summary":"主角在車廂中因誤解殘障女學生而拍片、公開及煽動網絡欺凌，後來得知她因不堪暴力欺凌而離世，才反思自己只是沉醉於偽善的讚賞，真正的推己及人必須先理解別人的處境。"},
-    {"id":57,"file":"data/articles/article_57.json","collection":"main","sourceType":"中文DSE","genre":"topic","relatedQuestions":[{"year":"2018","subject":"中文","questionNumber":"Q2","title":"禁區"}],"wordCount":1718,"themeConceptIds":["th02","th04","th07"],"summary":"文章以母女相處為主線，從女兒房間的私隱、洗手間和廚房等生活禁區，反思每個人都需要界線和尊重；禁區有時是為了安全，有時是保護內心，只有尊重和等待才能拉近彼此距離。"},
-    {"id":58,"file":"data/articles/article_58.json","collection":"main","sourceType":"中文DSE","genre":"topic","relatedQuestions":[{"year":"2018","subject":"中文","questionNumber":"Q2","title":"禁區"}],"wordCount":1484,"themeConceptIds":["th02","th04","th13"],"summary":"文章以鐵閘禁區作比喻，從母親偷看信件、伴侶越過感情界線及網絡侵犯版權等經歷，說明個人私隱、空間和創作成果都應受尊重，越界可能導致關係破裂或造成更大傷害。"},
-    {"id":59,"file":"data/articles/article_59.json","collection":"main","sourceType":"中文DSE","genre":"topic","relatedQuestions":[{"year":"2018","subject":"中文","questionNumber":"Q2","title":"禁區"}],"wordCount":1144,"themeConceptIds":["th02","th04","th06"],"summary":"文章由足球場上的禁區出發，指出生活中的禁區不一定代表危險或禁止，而是提醒人們提高警覺、保障安全和尊重私人空間；人際間的秘密也是一種禁區，能保護關係並維繫友誼。"},
-    {"id":60,"file":"data/articles/article_60.json","collection":"main","sourceType":"中文DSE","genre":"topic","relatedQuestions":[{"year":"2014","subject":"中文","questionNumber":"Q3","title":"陽光與陰影"}],"wordCount":1039,"themeConceptIds":["th01","th07","th13"],"summary":"文章以陽光與陰影的關係作比喻，指出陰影並非負面存在，而是希望、生命存在、真實自我及親情陪伴的象徵；人應接受陰影、認識自己並珍惜身邊的人和事。"},
+  {"id":51,"features":{"material": "成長抉擇", "detail": "人生如跨欄", "structure": "比喻貫串", "practice": "進階"},"file":"data/articles/article_51.json","collection":"main","sourceType":"中文DSE","genre":"topic","relatedQuestions":[{"year":"2020","subject":"中文","questionNumber":"Q2","title":"微笑以對"}],"wordCount":1569,"themeConceptIds":["th01","th04","th13"],"summary":"文章以人生跨欄比賽作比喻，從童年受傷、感情失意、失業及面對死亡等人生階段，說明以微笑和積極態度面對困難，能使人從挫折中成長、走出低谷並活得更從容。"},
+    {"id":52,"features":{"material": "家庭", "detail": "花開花落", "structure": "意象貫串", "practice": "挑戰"},"file":"data/articles/article_52.json","collection":"main","sourceType":"中文DSE","genre":"topic","relatedQuestions":[{"year":"2020","subject":"中文","questionNumber":"Q2","title":"微笑以對"}],"wordCount":1455,"themeConceptIds":["th01","th07","th09"],"summary":"文章以花開花落和人生聚散作線索，回憶畢業後友誼疏遠、父親患腦退化症及晚年與兒女告別等經歷，從無法微笑面對離別到學會釋懷，明白應珍惜當下並以微笑祝福彼此。"},
+    {"id":53,"features":{"material": "家庭", "detail": "三次離別", "structure": "片段串連", "practice": "入門"},"file":"data/articles/article_53.json","collection":"main","sourceType":"中文DSE","genre":"topic","relatedQuestions":[{"year":"2020","subject":"中文","questionNumber":"Q2","title":"微笑以對"}],"wordCount":1327,"themeConceptIds":["th01","th07","th09"],"summary":"文章以哥哥出國、校園畢業及母親離世三次離別為線索，描寫主角由不理解微笑面對離別，到明白微笑不是無情，而是珍惜回憶、接受聚散無常和祝福對方的成熟態度。"},
+    {"id":54,"features":{"material": "職場", "detail": "微笑面具", "structure": "正反分析", "practice": "進階"},"file":"data/articles/article_54.json","collection":"main","sourceType":"中文DSE","genre":"topic","relatedQuestions":[{"year":"2020","subject":"中文","questionNumber":"Q2","title":"微笑以對"}],"wordCount":1166,"themeConceptIds":["th02","th04","th13"],"summary":"文章把微笑視為社交場合中的保護面具，認為在職場衝突、個人難過及面對不可靠的人時保持微笑，可以避免不必要的麻煩、保護自己並融入社會，但也流露出對真實情感被掩藏的反思。"},
+    {"id":55,"features":{"material": "家庭", "detail": "父親的微笑", "structure": "以小見大", "practice": "進階"},"file":"data/articles/article_55.json","collection":"main","sourceType":"中文DSE","genre":"topic","relatedQuestions":[{"year":"2020","subject":"中文","questionNumber":"Q2","title":"微笑以對"}],"wordCount":1974,"themeConceptIds":["th01","th07","th13"],"summary":"文章透過父親在家庭困境中以微笑安撫年幼的作者，以及作者成年留學遇挫時反過來以微笑安慰父親的經歷，說明微笑能給所愛的人希望，也能給自己繼續前行的勇氣。"},
+    {"id":56,"features":{"material": "社會生活", "detail": "車廂拍片", "structure": "觀點轉變", "practice": "進階"},"file":"data/articles/article_56.json","collection":"main","sourceType":"中文DSE","genre":"topic","relatedQuestions":[{"year":"2019","subject":"中文","questionNumber":"Q2","title":"想想別人"}],"wordCount":1500,"themeConceptIds":["th02","th04","th13"],"summary":"主角在車廂中因誤解殘障女學生而拍片、公開及煽動網絡欺凌，後來得知她因不堪暴力欺凌而離世，才反思自己只是沉醉於偽善的讚賞，真正的推己及人必須先理解別人的處境。"},
+    {"id":57,"features":{"material": "家庭", "detail": "母女私隱", "structure": "片段串連", "practice": "入門"},"file":"data/articles/article_57.json","collection":"main","sourceType":"中文DSE","genre":"topic","relatedQuestions":[{"year":"2018","subject":"中文","questionNumber":"Q2","title":"禁區"}],"wordCount":1718,"themeConceptIds":["th02","th04","th07"],"summary":"文章以母女相處為主線，從女兒房間的私隱、洗手間和廚房等生活禁區，反思每個人都需要界線和尊重；禁區有時是為了安全，有時是保護內心，只有尊重和等待才能拉近彼此距離。"},
+    {"id":58,"features":{"material": "人生思辨", "detail": "禁區與界線", "structure": "比喻貫串", "practice": "進階"},"file":"data/articles/article_58.json","collection":"main","sourceType":"中文DSE","genre":"topic","relatedQuestions":[{"year":"2018","subject":"中文","questionNumber":"Q2","title":"禁區"}],"wordCount":1484,"themeConceptIds":["th02","th04","th13"],"summary":"文章以鐵閘禁區作比喻，從母親偷看信件、伴侶越過感情界線及網絡侵犯版權等經歷，說明個人私隱、空間和創作成果都應受尊重，越界可能導致關係破裂或造成更大傷害。"},
+    {"id":59,"features":{"material": "運動", "detail": "足球場禁區", "structure": "由實入虛", "practice": "挑戰"},"file":"data/articles/article_59.json","collection":"main","sourceType":"中文DSE","genre":"topic","relatedQuestions":[{"year":"2018","subject":"中文","questionNumber":"Q2","title":"禁區"}],"wordCount":1144,"themeConceptIds":["th02","th04","th06"],"summary":"文章由足球場上的禁區出發，指出生活中的禁區不一定代表危險或禁止，而是提醒人們提高警覺、保障安全和尊重私人空間；人際間的秘密也是一種禁區，能保護關係並維繫友誼。"},
+    {"id":60,"features":{"material": "自然", "detail": "陽光與陰影", "structure": "由實入虛", "practice": "挑戰"},"file":"data/articles/article_60.json","collection":"main","sourceType":"中文DSE","genre":"topic","relatedQuestions":[{"year":"2014","subject":"中文","questionNumber":"Q3","title":"陽光與陰影"}],"wordCount":1039,"themeConceptIds":["th01","th07","th13"],"summary":"文章以陽光與陰影的關係作比喻，指出陰影並非負面存在，而是希望、生命存在、真實自我及親情陪伴的象徵；人應接受陰影、認識自己並珍惜身邊的人和事。"},
     {
     "id": 61,
+    "features": {"material": "自然", "detail": "腳下的陰影", "structure": "多角度論證", "practice": "挑戰"},
     "file": "data/articles/article_61.json",
     "collection": "main",
     "sourceType": "中文DSE",
@@ -769,6 +820,7 @@
   },
   {
     "id": 62,
+    "features": {"material": "家庭", "detail": "拼圖與離家", "structure": "物件貫串", "practice": "進階"},
     "file": "data/articles/article_62.json",
     "collection": "extended",
     "sourceType": "文學DSE",
@@ -787,6 +839,7 @@
   },
   {
     "id": 63,
+    "features": {"material": "家庭", "detail": "拼圖與胎記", "structure": "借物說理", "practice": "進階"},
     "file": "data/articles/article_63.json",
     "collection": "extended",
     "sourceType": "文學DSE",
@@ -805,6 +858,7 @@
   },
   {
   "id": 64,
+  "features": {"material": "人生思辨", "detail": "貪念與得失", "structure": "舉例論證", "practice": "入門"},
   "file": "data/articles/article_64.json",
   "collection": "main",
   "sourceType": "中文DSE",
@@ -823,6 +877,7 @@
 },
 {
   "id": 65,
+  "features": {"material": "運動", "detail": "夜跑競逐", "structure": "一事一悟", "practice": "入門"},
   "file": "data/articles/article_65.json",
   "collection": "main",
   "sourceType": "中文DSE",
@@ -841,6 +896,7 @@
 },
 {
   "id": 66,
+  "features": {"material": "成長抉擇", "detail": "專精與多元", "structure": "比較論證", "practice": "進階"},
   "file": "data/articles/article_66.json",
   "collection": "main",
   "sourceType": "中文DSE",
@@ -859,6 +915,7 @@
 },
 {
   "id": 67,
+  "features": {"material": "校園", "detail": "校服自述", "structure": "擬人敘事", "practice": "挑戰"},
   "file": "data/articles/article_67.json",
   "collection": "main",
   "sourceType": "中文DSE",
@@ -877,6 +934,7 @@
 },
   {
   "id": 68,
+  "features": {"material": "社區", "detail": "糖水舖結業", "structure": "借事抒情", "practice": "入門"},
   "file": "data/articles/article_68.json",
   "collection": "main",
   "sourceType": "中文DSE",
@@ -895,6 +953,7 @@
 },
 {
   "id": 69,
+  "features": {"material": "職場", "detail": "公園偶遇", "structure": "片段串連", "practice": "入門"},
   "file": "data/articles/article_69.json",
   "collection": "main",
   "sourceType": "中文DSE",
@@ -913,6 +972,7 @@
 },
 {
   "id": 70,
+  "features": {"material": "社會生活", "detail": "穿搭與模仿", "structure": "舉例論證", "practice": "入門"},
   "file": "data/articles/article_70.json",
   "collection": "main",
   "sourceType": "中文DSE",
@@ -931,6 +991,7 @@
 },
 {
   "id": 71,
+  "features": {"material": "家庭", "detail": "賞月與晚餐", "structure": "觀點轉變", "practice": "進階"},
   "file": "data/articles/article_71.json",
   "collection": "main",
   "sourceType": "中文DSE",
@@ -949,6 +1010,7 @@
 },
   {
   "id": 72,
+  "features": {"material": "家庭", "detail": "芭比玩偶", "structure": "物件貫串", "practice": "進階"},
   "file": "data/articles/article_72.json",
   "collection": "main",
   "sourceType": "中文DSE",
@@ -967,6 +1029,7 @@
 },
 {
   "id": 73,
+  "features": {"material": "人生思辨", "detail": "無愧的選擇", "structure": "因果論證", "practice": "入門"},
   "file": "data/articles/article_73.json",
   "collection": "main",
   "sourceType": "中文DSE",
@@ -985,6 +1048,7 @@
 },
 {
   "id": 74,
+  "features": {"material": "人生思辨", "detail": "關羽與承諾", "structure": "舉例論證", "practice": "入門"},
   "file": "data/articles/article_74.json",
   "collection": "main",
   "sourceType": "中文DSE",
@@ -1003,6 +1067,7 @@
 },
 {
   "id": 75,
+  "features": {"material": "家庭", "detail": "竹蜻蜓", "structure": "物件貫串", "practice": "進階"},
   "file": "data/articles/article_75.json",
   "collection": "main",
   "sourceType": "中文DSE",
@@ -1022,6 +1087,7 @@
   {
 
 "id": 76,
+"features": {"material": "家庭", "detail": "假鑽石", "structure": "物件貫串", "practice": "進階"},
 
 "file": "data/articles/article_76.json",
 
@@ -1066,6 +1132,7 @@
 {
 
 "id": 77,
+"features": {"material": "成長抉擇", "detail": "臉上胎記", "structure": "觀點轉變", "practice": "進階"},
 
 "file": "data/articles/article_77.json",
 
@@ -1109,6 +1176,7 @@
 },
 {
   "id": 78,
+  "features": {"material": "成長抉擇", "detail": "突破能力界限", "structure": "舉例論證", "practice": "入門"},
   "file": "data/articles/article_78.json",
   "collection": "main",
   "sourceType": "中文DSE",
@@ -1127,6 +1195,7 @@
 },
 {
   "id": 79,
+  "features": {"material": "家庭", "detail": "外婆的鐵皮盒", "structure": "以物引憶", "practice": "進階"},
   "file": "data/articles/article_79.json",
   "collection": "main",
   "sourceType": "中文DSE",
@@ -1145,6 +1214,7 @@
 },
   {
   "id": 80,
+  "features": {"material": "家庭", "detail": "祖母的桂花糕", "structure": "以物引憶", "practice": "進階"},
   "file": "data/articles/article_80.json",
   "collection": "main",
   "sourceType": "中文DSE",
@@ -1168,6 +1238,7 @@
 },
   {
   "id": 81,
+  "features": {"material": "家庭", "detail": "外公的生日蛋糕", "structure": "以物引憶", "practice": "進階"},
   "file": "data/articles/article_81.json",
   "collection": "main",
   "sourceType": "中文DSE",
@@ -1191,6 +1262,7 @@
 },
   {
   "id": 82,
+  "features": {"material": "自然", "detail": "遊魚、爬山虎與蛾", "structure": "分景描寫", "practice": "入門"},
   "file": "data/articles/article_82.json",
   "collection": "main",
   "sourceType": "中文DSE",
@@ -1214,6 +1286,7 @@
 },
   {
   "id": 83,
+  "features": {"material": "友情", "detail": "湯圓與書信", "structure": "今昔交錯", "practice": "挑戰"},
   "file": "data/articles/article_83.json",
   "collection": "main",
   "sourceType": "中文DSE",
@@ -1232,6 +1305,7 @@
   },
   {
     "id": 84,
+    "features": {"material": "校園", "detail": "辦公室外的猶豫", "structure": "一事一悟", "practice": "入門"},
     "file": "data/articles/article_84.json",
     "collection": "main",
     "sourceType": "中文DSE",
@@ -1252,6 +1326,7 @@
   },
   {
     "id": 85,
+    "features": {"material": "成長抉擇", "detail": "笑容與自我", "structure": "片段串連", "practice": "入門"},
     "file": "data/articles/article_85.json",
     "collection": "main",
     "sourceType": "中文DSE",
@@ -1273,6 +1348,7 @@
   },
   {
     "id": 86,
+    "features": {"material": "成長抉擇", "detail": "捉迷藏與日記", "structure": "由實入虛", "practice": "挑戰"},
     "file": "data/articles/article_86.json",
     "collection": "main",
     "sourceType": "中文DSE",
@@ -1294,6 +1370,7 @@
   },
   {
     "id": 87,
+    "features": {"material": "家庭", "detail": "教育與物質條件", "structure": "正反分析", "practice": "進階"},
     "file": "data/articles/article_87.json",
     "collection": "main",
     "sourceType": "中文DSE",
@@ -1314,6 +1391,7 @@
   },
   {
     "id": 88,
+    "features": {"material": "社會生活", "detail": "煤礦老闆的盛宴", "structure": "觀點轉變", "practice": "進階"},
     "file": "data/articles/article_88.json",
     "collection": "extended",
     "sourceType": "文學DSE",
@@ -1337,6 +1415,7 @@
   },
   {
     "id": 89,
+    "features": {"material": "社區", "detail": "熱浪與洪水", "structure": "象徵敘事", "practice": "挑戰"},
     "file": "data/articles/article_89.json",
     "collection": "extended",
     "sourceType": "文學DSE",
@@ -1360,6 +1439,7 @@
   },
   {
     "id": 90,
+    "features": {"material": "家庭", "detail": "舊書桌的刻痕", "structure": "以物引憶", "practice": "進階"},
     "file": "data/articles/article_90.json",
     "collection": "extended",
     "sourceType": "文學DSE",
@@ -1383,6 +1463,7 @@
   },
   {
     "id": 91,
+    "features": {"material": "校園", "detail": "迎新營闖關", "structure": "內心衝突", "practice": "進階"},
     "file": "data/articles/article_91.json",
     "collection": "extended",
     "sourceType": "文學DSE",
@@ -1406,6 +1487,7 @@
   },
   {
     "id": 92,
+    "features": {"material": "社會生活", "detail": "未來世界演說", "structure": "反諷敘事", "practice": "挑戰"},
     "file": "data/articles/article_92.json",
     "collection": "extended",
     "sourceType": "文學DSE",
@@ -1429,6 +1511,7 @@
   },
   {
     "id": 93,
+    "features": {"material": "家庭", "detail": "文憑試前夜", "structure": "觀點轉變", "practice": "進階"},
     "file": "data/articles/article_93.json",
     "collection": "extended",
     "sourceType": "文學DSE",
@@ -1451,6 +1534,7 @@
   },
   {
     "id": 94,
+    "features": {"material": "家庭", "detail": "擺攤與失竊", "structure": "借事抒情", "practice": "入門"},
     "file": "data/articles/article_94.json",
     "collection": "extended",
     "sourceType": "文學DSE",
@@ -1474,6 +1558,7 @@
   },
   {
     "id": 95,
+    "features": {"material": "校園", "detail": "考前的大樹", "structure": "借景抒情", "practice": "進階"},
     "file": "data/articles/article_95.json",
     "collection": "extended",
     "sourceType": "文學DSE",
@@ -1497,6 +1582,7 @@
   },
   {
     "id": 96,
+    "features": {"material": "異地", "detail": "單車環島", "structure": "借事抒情", "practice": "入門"},
     "file": "data/articles/article_96.json",
     "collection": "extended",
     "sourceType": "文學DSE",
@@ -1520,6 +1606,7 @@
   },
   {
     "id": 97,
+    "features": {"material": "家庭", "detail": "父親節的期待", "structure": "借事抒情", "practice": "入門"},
     "file": "data/articles/article_97.json",
     "collection": "extended",
     "sourceType": "文學DSE",
@@ -1543,6 +1630,7 @@
   },
   {
     "id": 98,
+    "features": {"material": "自然", "detail": "馬戲團棕熊", "structure": "擬人敘事", "practice": "挑戰"},
     "file": "data/articles/article_98.json",
     "collection": "extended",
     "sourceType": "文學DSE",
@@ -1566,6 +1654,7 @@
   },
   {
     "id": 99,
+    "features": {"material": "家庭", "detail": "弟弟的第一聲姐姐", "structure": "一事一悟", "practice": "入門"},
     "file": "data/articles/article_99.json",
     "collection": "extended",
     "sourceType": "文學DSE",
@@ -1589,6 +1678,7 @@
   },
   {
     "id": 100,
+    "features": {"material": "社區", "detail": "小巷舊書店", "structure": "分景描寫", "practice": "入門"},
     "file": "data/articles/article_100.json",
     "collection": "extended",
     "sourceType": "文學DSE",
@@ -1611,6 +1701,7 @@
   },
   {
     "id": 101,
+    "features": {"material": "藝術", "detail": "鋼琴與琴譜", "structure": "以物引憶", "practice": "進階"},
     "file": "data/articles/article_101.json",
     "collection": "extended",
     "sourceType": "文學DSE",
@@ -1634,6 +1725,7 @@
   },
   {
     "id": 102,
+    "features": {"material": "家庭", "detail": "懷孕與取捨", "structure": "內心衝突", "practice": "進階"},
     "file": "data/articles/article_102.json",
     "collection": "extended",
     "sourceType": "文學DSE",
@@ -1657,6 +1749,7 @@
   },
   {
     "id": 103,
+    "features": {"material": "家庭", "detail": "攝影與父親的聲音", "structure": "意象貫串", "practice": "挑戰"},
     "file": "data/articles/article_103.json",
     "collection": "extended",
     "sourceType": "文學DSE",
@@ -1681,6 +1774,7 @@
   },
   {
     "id": 104,
+    "features": {"material": "家庭", "detail": "中秋月餅", "structure": "物件貫串", "practice": "進階"},
     "file": "data/articles/article_104.json",
     "collection": "extended",
     "sourceType": "文學DSE",
@@ -1704,6 +1798,7 @@
   },
   {
     "id": 105,
+    "features": {"material": "家庭", "detail": "外婆的舊照片", "structure": "以物引憶", "practice": "進階"},
     "file": "data/articles/article_105.json",
     "collection": "extended",
     "sourceType": "文學DSE",
@@ -1727,6 +1822,7 @@
   },
   {
     "id": 106,
+    "features": {"material": "家庭", "detail": "女兒的演奏會", "structure": "借事抒情", "practice": "入門"},
     "file": "data/articles/article_106.json",
     "collection": "extended",
     "sourceType": "文學DSE",
@@ -1749,6 +1845,7 @@
   },
   {
     "id": 107,
+    "features": {"material": "校園", "detail": "花木蘭與副將", "structure": "角色對照", "practice": "進階"},
     "file": "data/articles/article_107.json",
     "collection": "extended",
     "sourceType": "文學DSE",
@@ -1772,6 +1869,7 @@
   },
   {
     "id": 108,
+    "features": {"material": "職場", "detail": "轉行學紋身", "structure": "意象貫串", "practice": "挑戰"},
     "file": "data/articles/article_108.json",
     "collection": "extended",
     "sourceType": "文學DSE",
@@ -1795,6 +1893,7 @@
   },
   {
     "id": 109,
+    "features": {"material": "家庭", "detail": "遊戲與父親病情", "structure": "觀點轉變", "practice": "進階"},
     "file": "data/articles/article_109.json",
     "collection": "extended",
     "sourceType": "文學DSE",
@@ -1818,6 +1917,7 @@
   },
   {
     "id": 110,
+    "features": {"material": "友情", "detail": "蘭花畫作", "structure": "以物引憶", "practice": "進階"},
     "file": "data/articles/article_110.json",
     "collection": "extended",
     "sourceType": "文學DSE",
@@ -1841,6 +1941,7 @@
   },
   {
     "id": 111,
+    "features": {"material": "社區", "detail": "末班車與等候", "structure": "借事抒情", "practice": "入門"},
     "file": "data/articles/article_111.json",
     "collection": "extended",
     "sourceType": "文學DSE",
@@ -1863,6 +1964,7 @@
   },
   {
     "id": 112,
+    "features": {"material": "社區", "detail": "紅頂小巴", "structure": "借事抒情", "practice": "入門"},
     "file": "data/articles/article_112.json",
     "collection": "extended",
     "sourceType": "文學DSE",
@@ -1885,6 +1987,7 @@
   },
   {
     "id": 113,
+    "features": {"material": "成長抉擇", "detail": "拔河、圍棋與劇本殺", "structure": "片段串連", "practice": "入門"},
     "file": "data/articles/article_113.json",
     "collection": "extended",
     "sourceType": "文學DSE",
@@ -1908,6 +2011,7 @@
   },
   {
     "id": 114,
+    "features": {"material": "自然", "detail": "蜻蜓標本", "structure": "今昔對照", "practice": "進階"},
     "file": "data/articles/article_114.json",
     "collection": "extended",
     "sourceType": "文學DSE",
@@ -1930,6 +2034,7 @@
   },
   {
     "id": 115,
+    "features": {"material": "家庭", "detail": "煙花塗鴉", "structure": "以物引憶", "practice": "進階"},
     "file": "data/articles/article_115.json",
     "collection": "extended",
     "sourceType": "文學DSE",
@@ -1952,6 +2057,7 @@
   },
   {
     "id": 116,
+    "features": {"material": "家庭", "detail": "圓形物件與團圓", "structure": "意象貫串", "practice": "挑戰"},
     "file": "data/articles/article_116.json",
     "collection": "extended",
     "sourceType": "文學DSE",
@@ -1974,6 +2080,7 @@
   },
   {
     "id": 117,
+    "features": {"material": "人際關係", "detail": "雨中故人", "structure": "今昔交錯", "practice": "挑戰"},
     "file": "data/articles/article_117.json",
     "collection": "extended",
     "sourceType": "文學DSE",
@@ -1996,6 +2103,7 @@
   },
   {
     "id": 118,
+    "features": {"material": "家庭", "detail": "西裝店重逢", "structure": "借事抒情", "practice": "入門"},
     "file": "data/articles/article_118.json",
     "collection": "extended",
     "sourceType": "文學DSE",
@@ -2018,6 +2126,7 @@
   },
   {
     "id": 119,
+    "features": {"material": "家庭", "detail": "電影票", "structure": "物件貫串", "practice": "進階"},
     "file": "data/articles/article_119.json",
     "collection": "extended",
     "sourceType": "文學DSE",
@@ -2040,6 +2149,7 @@
   },
   {
     "id": 120,
+    "features": {"material": "校園", "detail": "學校戲劇門票", "structure": "物件貫串", "practice": "進階"},
     "file": "data/articles/article_120.json",
     "collection": "extended",
     "sourceType": "文學DSE",
@@ -2062,6 +2172,7 @@
   },
   {
     "id": 121,
+    "features": {"material": "家庭", "detail": "故鄉雨夜", "structure": "借景抒情", "practice": "進階"},
     "file": "data/articles/article_121.json",
     "collection": "extended",
     "sourceType": "文學DSE",
@@ -2084,6 +2195,7 @@
   },
   {
     "id": 122,
+    "features": {"material": "家庭", "detail": "長街燈下", "structure": "今昔對照", "practice": "進階"},
     "file": "data/articles/article_122.json",
     "collection": "extended",
     "sourceType": "文學DSE",
@@ -2106,6 +2218,7 @@
   },
   {
     "id": 123,
+    "features": {"material": "家庭", "detail": "京醬肉絲", "structure": "借物抒情", "practice": "進階"},
     "file": "data/articles/article_123.json",
     "collection": "extended",
     "sourceType": "文學DSE",
@@ -2128,6 +2241,7 @@
   },
   {
     "id": 124,
+    "features": {"material": "家庭", "detail": "春耕播種", "structure": "今昔對照", "practice": "進階"},
     "file": "data/articles/article_124.json",
     "collection": "extended",
     "sourceType": "文學DSE",
@@ -2151,6 +2265,7 @@
   },
   {
     "id": 125,
+    "features": {"material": "文化", "detail": "京劇演出", "structure": "借事抒情", "practice": "入門"},
     "file": "data/articles/article_125.json",
     "collection": "extended",
     "sourceType": "文學DSE",
@@ -2174,6 +2289,7 @@
   },
   {
     "id": 126,
+    "features": {"material": "友情", "detail": "已讀訊息", "structure": "開放結局", "practice": "挑戰"},
     "file": "data/articles/article_126.json",
     "collection": "extended",
     "sourceType": "文學DSE",

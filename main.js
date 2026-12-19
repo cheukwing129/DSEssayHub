@@ -160,7 +160,7 @@ function buildArticleCardHtml(article, themeNameById, questionFullByKey) {
       <h3 class="article-question" title="${escapeHtml(questionText)}">
         ${escapeHtml(questionText)}
       </h3>
-      <div class="article-tags">
+      ${DSEHub.featureLine(article)}<div class="article-tags">
         ${themeTagsHtml}
       </div>
     </a>
