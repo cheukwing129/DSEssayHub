@@ -241,7 +241,7 @@ function checkReadingSection(key, year, subject) {
 for (const year of ['2012','2012pp','2013','2014','2015','2016','2017']) {
   checkReadingSection(year, year, '中文');
 }
-for (const year of [2026, 2025, 2024]) {
+for (const year of [2026, 2025, 2024, 2023]) {
   checkReadingSection('lit' + year, '文學' + year, '文學');
 }
 const reading2018 = read('index.html').split('id="reading-2018"')[1].split('</section>')[0];
