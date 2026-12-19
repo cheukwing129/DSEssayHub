@@ -191,3 +191,24 @@ for (const q of questions) {
   assert.equal(link.searchParams.get('question'), q.questionNumber);
   assert.equal(link.searchParams.has('subject'), String(q.year).startsWith('文學'));
 }
+
+const outlines = JSON.parse(read('data/outlines.json'));
+new vm.Script(read('outline.js'));
+const genres = new Set();
+for (const [id, guide] of Object.entries(outlines)) {
+  const item = articles.find(a => String(a.id) === id);
+  const ps = JSON.parse(read(item.file)).paragraphs;
+  genres.add(item.genre);
+  let last = 0;
+  for (const [end, title, step, ref, quote, analysis] of guide.parts) {
+    assert.ok(Number.isInteger(end) && end > last && end <= ps.length);
+    assert.ok(title && step && analysis && quote && ref > last && ref <= end);
+    assert.ok(ps[ref-1].text.includes(quote), '引文不符 ' + id + ' 第 ' + ref + ' 段');
+    last = end;
+  }
+  assert.equal(last, ps.length);
+  for (const [a,b,title,why] of guide.links) assert.ok(ps[a-1] && ps[b-1] && a < b && title && why);
+  assert.ok(guide.ask && guide.answer && guide.weight);
+}
+assert.equal(genres.size,4);
+console.log('已核對精讀示例段號、引文及全文覆蓋。');
