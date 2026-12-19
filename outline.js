@@ -145,7 +145,7 @@ window.EssayOutline = (() => {
       panel.open=true;
       panel.scrollIntoView({block:'start',behavior:'instant'});
     }
-    fetch('data/outlines.json?v=20261219-review').then(r=>{
+    fetch('data/outlines.json?v=20261219-dessert').then(r=>{
       if(!r.ok)throw Error('outline data unavailable');
       return r.json();
     }).then(all=>{
