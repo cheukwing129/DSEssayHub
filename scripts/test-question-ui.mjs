@@ -214,15 +214,19 @@ assert.equal(genres.size,4);
 console.log('已核對精讀示例段號、引文及全文覆蓋。');
 
 for (const id of [1,59,82,87,80,81,83,76,77,78,79,72,73,74,75,68,69,70,71,64,65,66,67]) assert.ok(outlines[id]?.review);
-for (const q of questions.filter(q => ['2012','2013','2015','2016','2017','2018','2019','2020','2021','2022','2023','2024','2025','2026'].includes(String(q.year)) && (q.subject ?? '中文') === '中文')) {
+for (const q of questions.filter(q => ['2012','2013','2014','2015','2016','2017','2018','2019','2020','2021','2022','2023','2024','2025','2026'].includes(String(q.year)) && (q.subject ?? '中文') === '中文')) {
   for (const id of q.relatedArticleIds) assert.ok(outlines[id]?.review, '欠缺精讀 ' + id);
 }
-for (const year of ['2012','2013','2015','2016','2017']) {
+for (const year of ['2012','2013','2014','2015','2016','2017']) {
   const section = read('index.html').split('id="reading-'+year+'"')[1].split('</section>')[0];
   const papers = questions.filter(q => String(q.year) === year && (q.subject ?? '中文') === '中文');
+  for (const q of papers.filter(q => q.imagePath && q.relatedArticleIds.length)) {
+    assert.ok(section.includes(q.questionFull));
+    assert.ok(section.includes('src="' + q.imagePath + '"'));
+  }
   const ids = papers.flatMap(q => q.relatedArticleIds);
   assert.equal(section.match(/同題比較/g)?.length, papers.filter(q => q.relatedArticleIds.length > 1).length);
-  assert.equal(section.match(/article.html\?id=/g)?.length, ids.length * 2);
+  assert.equal(section.match(/article\.html\?id=/g)?.length, ids.length * 2);
   for (const id of ids) {
     assert.ok(section.includes(outlines[id].title));
     for (const mode of ['outline','review']) {
