@@ -214,8 +214,16 @@ assert.equal(genres.size,4);
 console.log('已核對精讀示例段號、引文及全文覆蓋。');
 
 for (const id of [1,59,82,87,80,81,83,76,77,78,79,72,73,74,75,68,69,70,71,64,65,66,67]) assert.ok(outlines[id]?.review);
-for (const q of questions.filter(q => ['2021','2022','2023','2024','2025','2026'].includes(String(q.year)) && q.subject === '中文')) {
+for (const q of questions.filter(q => ['2020','2021','2022','2023','2024','2025','2026'].includes(String(q.year)) && q.subject === '中文')) {
   for (const id of q.relatedArticleIds) assert.ok(outlines[id]?.review, '欠缺精讀 ' + id);
+}
+const reading2020 = read('index.html').split('id="reading-2020"')[1].split('</section>')[0];
+assert.equal(reading2020.match(/同題比較/g)?.length, 2);
+for (const id of [44,51,52,53,54,55,29,30]) {
+  assert.ok(reading2020.includes(outlines[id].title));
+  for (const mode of ['outline','review']) {
+    assert.equal(reading2020.split('id='+id+'&amp;'+mode+'=1').length, 2);
+  }
 }
 const reading2021 = read('index.html').split('id="reading-2021"')[1].split('</section>')[0];
 for (const id of [84,85,86,87]) {
