@@ -214,8 +214,14 @@ assert.equal(genres.size,4);
 console.log('已核對精讀示例段號、引文及全文覆蓋。');
 
 for (const id of [1,59,82,87,80,81,83,76,77,78,79,72,73,74,75,68,69,70,71,64,65,66,67]) assert.ok(outlines[id]?.review);
-for (const q of questions.filter(q => ['2022','2023','2024','2025','2026'].includes(String(q.year)) && q.subject === '中文')) {
+for (const q of questions.filter(q => ['2021','2022','2023','2024','2025','2026'].includes(String(q.year)) && q.subject === '中文')) {
   for (const id of q.relatedArticleIds) assert.ok(outlines[id]?.review, '欠缺精讀 ' + id);
+}
+const reading2021 = read('index.html').split('id="reading-2021"')[1].split('</section>')[0];
+for (const id of [84,85,86,87]) {
+  for (const mode of ['outline','review']) {
+    assert.equal(reading2021.split('id='+id+'&amp;'+mode+'=1').length, 2);
+  }
 }
 const pictureQuestion = questions.find(q => q.year === '2022' && q.subject === '中文' && q.questionNumber === 'Q2');
 const reading2022 = read('index.html').split('id="reading-2022"')[1].split('</section>')[0];
