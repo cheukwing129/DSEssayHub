@@ -213,7 +213,9 @@ for (const [id, guide] of Object.entries(outlines)) {
 assert.equal(genres.size,4);
 console.log('已核對精讀示例段號、引文及全文覆蓋。');
 
-for (const id of [1,59,82,87]) {
+for (const id of [1,59,82,87,80,81,83]) assert.ok(outlines[id]?.review);
+for (const id of Object.keys(outlines).map(Number)) {
+  assert.ok(read('index.html').includes('id='+id+'&amp;outline=1'));
   const r = outlines[id].review;
   const ps = JSON.parse(read(articles.find(a => a.id === id).file)).paragraphs;
   assert.equal(r.levels.length,3);
