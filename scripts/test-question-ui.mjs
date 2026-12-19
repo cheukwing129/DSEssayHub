@@ -212,3 +212,18 @@ for (const [id, guide] of Object.entries(outlines)) {
 }
 assert.equal(genres.size,4);
 console.log('已核對精讀示例段號、引文及全文覆蓋。');
+
+for (const id of [1,59,82,87]) {
+  const r = outlines[id].review;
+  const ps = JSON.parse(read(articles.find(a => a.id === id).file)).paragraphs;
+  assert.equal(r.levels.length,3);
+  assert.equal(r.edits.length,2);
+  assert.ok(r.ask && r.task && r.levels.every(row => row.length===3 && row.every(Boolean)));
+  for (const row of [r.strength,...r.edits]) {
+    const [n,quote] = row;
+    assert.ok(ps[n-1].text.includes(quote), '評析引文不符 ' + id + ' 第 ' + n + ' 段');
+    assert.ok(row.every(Boolean));
+  }
+  assert.ok(r.edits.every(row => row.length===6 && row[1]!==row[4]));
+  assert.ok(read('index.html').includes('id='+id+'&amp;review=1'));
+}

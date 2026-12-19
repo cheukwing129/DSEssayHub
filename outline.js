@@ -36,7 +36,7 @@ window.EssayOutline = (() => {
       active?.classList.remove('ol-mark');
       back.hidden=true;
     }
-    panel.addEventListener('click',event=>{
+    function jump(event){
       const trigger=event.target.closest('[data-jump]');
       if(!trigger)return;
       reset();
@@ -51,8 +51,51 @@ window.EssayOutline = (() => {
         trigger.focus({preventScroll:true});
         trigger.scrollIntoView({behavior:'instant',block:'center'});
       };
-    });
+    }
+    panel.addEventListener('click',jump);
     panel.addEventListener('toggle',()=>{if(!panel.open)reset()});
+    function review(r){
+      const box=document.createElement('details');
+      box.className='outline-panel review-panel';
+      box.id='essayReview';
+      const sample=(num,quote,prompt)=>`
+        <div class="rv-source">${move(num)}<span>學生原文節錄</span></div>
+        <blockquote>${esc(quote)}</blockquote><p class="rv-prompt">${esc(prompt)}</p>`;
+      const levels=r.levels.map(([name,claim,reason],i)=>`
+        <div class="rv-level"><h4>${i+1}　${esc(name)}</h4>
+          <p>${esc(claim)}</p><details><summary>這個立意需要甚麼材料？</summary>
+          <p>${esc(reason)}</p></details></div>`).join('');
+      const edits=r.edits.map(([num,quote,prompt,issue,rewrite,why],i)=>`
+        <section><h3>改寫練習 ${i+1}</h3>${sample(num,quote,prompt)}
+        <details class="rv-analysis"><summary>揭示問題分析</summary><p>${esc(issue)}</p>
+          <details class="rv-rewrite"><summary>查看教學改寫</summary>
+            <p>${esc(rewrite)}</p>
+            <details><summary>為甚麼這樣改？</summary><p>${esc(why)}</p></details>
+          </details>
+        </details></section>`).join('');
+      box.innerHTML=`<summary><b>立意層次與範文評析</b><span>兩組改寫</span></summary>
+        <div class="ol-inner">
+          <div class="rv-reset"><button type="button">收起所有提示與答案</button></div>
+          <h2>${esc(r.ask)}</h2>
+          <p class="ol-hint">先用一句話寫出你的立意。以下示例按思考角度編排，並非考評等級。改寫及新增情節只供教學參考。</p>
+          <details class="rv-levels"><summary>比較三種立意</summary>${levels}</details>
+          <section><h3>值得借鑑</h3>${sample(...r.strength)}
+            <details><summary>查看寫法與效果</summary><p>${esc(r.strength[3])}</p></details>
+          </section>${edits}
+          <section><h3>換你試寫</h3><p>${esc(r.task)}</p></section>
+        </div>`;
+      panel.before(box);
+      box.addEventListener('click',jump);
+      box.addEventListener('toggle',()=>{if(!box.open)reset()});
+      box.querySelector('.rv-reset button').onclick=()=>{
+        box.querySelectorAll('details').forEach(el=>el.open=false);
+        box.scrollIntoView({block:'start',behavior:'instant'});
+      };
+      if(params.get('review')==='1'&&!params.has('paragraph')&&!direct){
+        box.open=true;
+        box.scrollIntoView({block:'start',behavior:'instant'});
+      }
+    }
     function guide(g){
       let first=1;
       const sections=g.parts.map(([last,title,step,ref,quote,analysis],i)=>{
@@ -102,13 +145,15 @@ window.EssayOutline = (() => {
       panel.open=true;
       panel.scrollIntoView({block:'start',behavior:'instant'});
     }
-    fetch('data/outlines.json').then(r=>{
+    fetch('data/outlines.json?v=20261219-review').then(r=>{
       if(!r.ok)throw Error('outline data unavailable');
       return r.json();
     }).then(all=>{
       const g=all[book.id];
       if(!g||g.parts.at(-1)[0]!==ps.length||!g.parts.every(part=>ps[part[3]-1]?.text.includes(part[4])))return;
       guide(g);
+      const r=g.review;
+      if(r&&[r.strength,...r.edits].every(([n,q])=>ps[n-1]?.text.includes(q)))review(r);
     }).catch(()=>{panel.querySelector('.ol-guide').textContent='精讀資料暫時未能載入，仍可查看篇幅與段旨。'});
   }
   return {mount};
