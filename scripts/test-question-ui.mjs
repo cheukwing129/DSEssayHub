@@ -217,9 +217,13 @@ for (const id of [1,59,82,87,80,81,83,76,77,78,79,72,73,74,75,68,69,70,71,64,65,
 for (const q of questions.filter(q => ['2012','2012pp','2013','2014','2015','2016','2017','2018','2019','2020','2021','2022','2023','2024','2025','2026'].includes(String(q.year)) && (q.subject ?? '中文') === '中文')) {
   for (const id of q.relatedArticleIds) assert.ok(outlines[id]?.review, '欠缺精讀 ' + id);
 }
-for (const year of ['2012','2012pp','2013','2014','2015','2016','2017']) {
-  const section = read('index.html').split('id="reading-'+year+'"')[1].split('</section>')[0];
-  const papers = questions.filter(q => String(q.year) === year && (q.subject ?? '中文') === '中文');
+function checkReadingSection(key, year, subject) {
+  const section = read('index.html').split('id="reading-'+key+'"')[1].split('</section>')[0];
+  const papers = questions.filter(q => String(q.year) === year && (q.subject ?? '中文') === subject);
+  assert.ok(papers.length, '找不到精讀題目 ' + year);
+  if (subject === '文學') {
+    for (const q of papers) assert.ok(section.includes(q.questionFull));
+  }
   for (const q of papers.filter(q => q.imagePath && q.relatedArticleIds.length)) {
     assert.ok(section.includes(q.questionFull));
     assert.ok(section.includes('src="' + q.imagePath + '"'));
@@ -234,6 +238,10 @@ for (const year of ['2012','2012pp','2013','2014','2015','2016','2017']) {
     }
   }
 }
+for (const year of ['2012','2012pp','2013','2014','2015','2016','2017']) {
+  checkReadingSection(year, year, '中文');
+}
+checkReadingSection('lit2026', '文學2026', '文學');
 const reading2018 = read('index.html').split('id="reading-2018"')[1].split('</section>')[0];
 assert.equal(reading2018.match(/同題比較/g)?.length, 3);
 for (const id of [45,46,57,58,59,34,35,36]) {
