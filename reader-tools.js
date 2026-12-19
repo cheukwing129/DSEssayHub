@@ -36,6 +36,16 @@ EssayStudy.reader = function(index,book,items){
   const msg=box.querySelector('.study-message');
   btn('tools').onclick=()=>{panel.hidden=!panel.hidden;btn('tools').setAttribute('aria-expanded',String(!panel.hidden))};
   if(btn('compare'))btn('compare').onclick=()=>compare(q,peers);
+  if(index.features){
+    const f=index.features;
+    const related=new URLSearchParams({type:index.genre,structure:f.structure});
+    const picker=document.createElement('details');
+    picker.className='practice-note reader-features';
+    picker.innerHTML=`<summary>範文特色與仿寫</summary>${DSEHub.featureLine(index)}
+      <p>選材 · ${e(f.material)}　<a href="genre.html?${e(related)}">找同類寫法 →</a></p>`;
+    one('.article-main').append(picker);
+    one('.article-analysis')?.before(picker);
+  }
   const train=one('#trainingCard');
   const essay=one('.essay');
   const reference=one('#trainingReference');

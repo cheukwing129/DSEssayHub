@@ -73,6 +73,7 @@
   <link rel="icon" type="image/png" href="/assets/brand/favicon.png?v=20261012-original">
   <meta name="theme-color" content="#FFF8EB">
 <link rel="stylesheet" href="learning.css">
+<link rel="stylesheet" href="overview.css">
 </head>
 <body>
 <a class="skip-link" href="#mainContent">跳至主要內容</a>
@@ -89,13 +90,18 @@
       <a class="btn btn-primary" href="questions.html" id="languageQuestions" aria-current="page">中國語文科</a>
       <a class="btn btn-secondary" href="questions.html?subject=literature" id="literatureQuestions">中國文學科</a>
     </nav>
-    <div class="q-filter"><div class="q-filter-group"><label for="yearFilter">來源／年份：</label><select id="yearFilter"><option value="">全部來源／年份</option></select></div><div class="q-filter-group"><label for="typeFilter">題型：</label><select id="typeFilter"><option value="">全部題型</option></select></div><div class="q-filter-group"><label for="coverageFilter">範文：</label><select id="coverageFilter"><option value="">全部</option><option value="with">有範文</option><option value="without">未有範文</option></select></div><div class="q-filter-group" id="formatGroup"><label for="formatFilter">形式：</label><select id="formatFilter"></select></div><div class="q-filter-group"><label for="themeFilter">立意：</label><select id="themeFilter"><option value="">全部方向</option></select></div><button type="button" class="q-filter-reset" id="clearFilters" hidden>清除篩選</button></div>
-    <div class="study-controls"><button type="button" id="compact" aria-pressed="false">精簡列表</button></div><nav class="year-quick-nav" id="yearQuickNav" aria-label="快速選擇試題年份" hidden></nav>
-    <p class="question-count-note" id="countNote" aria-live="polite" aria-atomic="true" hidden></p><div class="question-list" id="questionList"><p class="status-text" id="questionStatus">試題載入中…</p></div><div id="errorBox"></div>
+    <div class="view-choice" role="group" aria-label="試題顯示方式">
+      <button id="overviewMode" type="button">歷屆試題總覽</button>
+      <button id="detailMode" type="button">詳細列表</button>
+      <button id="compact" type="button">精簡列表</button>
+    </div><div class="q-filter"><div class="q-filter-group"><label for="yearFilter">來源／年份：</label><select id="yearFilter"><option value="">全部來源／年份</option></select></div><div class="q-filter-group"><label for="typeFilter">題型：</label><select id="typeFilter"><option value="">全部題型</option></select></div><div class="q-filter-group"><label for="coverageFilter">範文：</label><select id="coverageFilter"><option value="">全部</option><option value="with">有範文</option><option value="without">未有範文</option></select></div><div class="q-filter-group" id="formatGroup"><label for="formatFilter">形式：</label><select id="formatFilter"></select></div><div class="q-filter-group"><label for="themeFilter">立意：</label><select id="themeFilter"><option value="">全部方向</option></select></div><button type="button" class="q-filter-reset" id="clearFilters" hidden>清除篩選</button></div>
+    <nav class="year-quick-nav" id="yearQuickNav" aria-label="快速選擇試題年份" hidden></nav>
+    <p class="question-count-note" id="countNote" aria-live="polite" aria-atomic="true" hidden></p><div id="overview" hidden></div><div class="question-list" id="questionList"><p class="status-text" id="questionStatus">試題載入中…</p></div><div id="errorBox"></div>
   </div></main>
   <div class="study-controls study-return"><a href="#yearFilter">↑ 篩選</a></div><footer class="site-footer"><div class="container footer-inner"><p>DSE 中文科範文自學平台</p></div></footer>
-  <script src="site.js?v=20261111-ideas"></script>
-<script src="learning.js"></script>
+  <script src="site.js?v=20261219-overview"></script>
+<script src="overview.js"></script>
+<script src="learning.js?v=20261219-overview"></script>
 <script>
 const listEl=document.getElementById('questionList');
 const countNoteEl=document.getElementById('countNote');
@@ -108,6 +114,9 @@ const clearFiltersEl=document.getElementById('clearFilters');
 const themeEl=document.querySelector('#themeFilter');
 const formatEl=document.querySelector('#formatFilter');
 const pageParams=new URLSearchParams(location.search);
+const overviewEl=document.getElementById('overview');
+const modes={overview:'overviewMode',detail:'detailMode',compact:'compact'};
+let view=pageParams.has('question')?'detail':Object.hasOwn(modes,pageParams.get('view'))?pageParams.get('view'):'detail';
 const isLiterature=pageParams.get('subject')==='literature'||String(pageParams.get('year')??'').startsWith('文學');
 let allQuestions=[],allArticles=[];
 const esc=DSEHub.escapeHtml;
@@ -134,7 +143,7 @@ function questionValue(number){
   return match?Number(match[1]):999;
 }
 function sortQuestions(a,b){
-  return yearValue(b.year)-yearValue(a.year)||questionValue(a.questionNumber)-questionValue(b.questionNumber);
+  return yearValue(b.year)-yearValue(a.year)||Number(a.year==='2012pp')-Number(b.year==='2012pp')||questionValue(a.questionNumber)-questionValue(b.questionNumber);
 }
 function relatedArticleIds(q){
   return [...new Set(allArticles.filter(a=>(a.relatedQuestions||[]).some(r=>String(r.year)===String(q.year)&&String(r.questionNumber)===String(q.questionNumber))).map(a=>a.id))];
@@ -144,6 +153,7 @@ function parseType(q){
 }
 function listUrl({restore=false}={}){
   const params=new URLSearchParams();
+  if(view!=='detail') params.set('view',view);
   if(isLiterature) params.set('subject','literature');
   if(yearFilterEl.value) params.set('year',yearFilterEl.value);
   if(typeFilterEl.value) params.set('qtype',typeFilterEl.value);
@@ -159,7 +169,7 @@ function syncUrl(){
 }
 function scrollStateKey(){
   const subjectPrefix=isLiterature?'literature:':'';
-  return `dse-questions-scroll:${subjectPrefix}${yearFilterEl.value||'all'}:${typeFilterEl.value||'all'}:${coverageFilterEl.value||'all'}:${formatEl.value}:${themeEl.value}`;
+  return `dse-questions-scroll:${view}:${subjectPrefix}${yearFilterEl.value||'all'}:${typeFilterEl.value||'all'}:${coverageFilterEl.value||'all'}:${formatEl.value}:${themeEl.value}`;
 }
 function saveScrollPosition(){
   try{sessionStorage.setItem(scrollStateKey(),String(Math.max(0,Math.round(scrollY))))}catch{}
@@ -194,7 +204,7 @@ function buildCard(q){
   const sourceLink=q.sourceUrl?`<a class="question-source-link" href="${esc(q.sourceUrl)}" target="_blank" rel="noopener noreferrer">${esc(q.sourceLabel||'查閱題目來源')} ↗</a>`:'';
   return `<article id="q-${esc(q.year)}-${esc(q.questionNumber)}" class="question-card" aria-label="${esc(DSEHub.formatQuestionSourceYear(q.year))} ${esc(q.questionNumber)} ${esc(EssayStudy.names[parseType(q)]||'題目')}"><div class="question-card-head"><span class="question-number">${esc(q.questionNumber)}</span><span class="question-type-tag">${esc(EssayStudy.names[parseType(q)]||'題目')}</span></div><div class="question-card-main"><p class="question-full">${esc(q.questionFull||q.question||'題目內容待補')}</p><a class="study-expand" href="${esc(EssayStudy.link(q))}">全文與審題 →</a>${imageBlock}${sourceLink}${!isLiterature?'<small class="study-format">'+esc(EssayStudy.formats(q).join(' · '))+'</small>':''}${guidance}${DSEHub.renderWritingIdeas(q.writingIdeas)}</div><div class="question-links-panel">${links}
       ${ids.length>1?`<button type="button" class="study-action" data-compare="${esc(q.year)}-${esc(q.questionNumber)}">同題比較 · ${ids.length} 篇</button>`:''}
-      ${ids.length?`<details class="study-peek"><summary>選材速覽</summary>${ids.map(id=>`<p><a href="${esc(articleHref(id))}">篇章 ${id}</a>　${esc(allArticles.find(a=>a.id===id)?.summary)}</p>`).join('')}</details>`:''}</div></article>`;
+      ${ids.length?`<details class="study-peek"><summary>選材速覽</summary>${ids.map(id=>`<p><a href="${esc(articleHref(id))}">篇章 ${id}</a>　${DSEHub.featureLine(allArticles.find(a=>a.id===id))}${esc(allArticles.find(a=>a.id===id)?.summary)}</p>`).join('')}</details>`:''}</div></article>`;
 }
 function populateQuickYears(){
   yearQuickNavEl.replaceChildren();
@@ -255,6 +265,21 @@ function render(){
   countNoteEl.textContent=hasFilters?`顯示 ${filtered.length}／${allQuestions.length} 題；目前條件：${activeFilters.join('、')}`:`共 ${allQuestions.length} 題`;
   clearFiltersEl.hidden=!hasFilters;
   syncQuickYears();
+  for(const [mode,id] of Object.entries(modes))document.getElementById(id).setAttribute('aria-pressed',String(view===mode));
+  for(const id of ['languageQuestions','literatureQuestions']){
+    const anchor=document.getElementById(id);
+    const url=new URL(anchor.href);
+    url.searchParams.set('view',view);
+    anchor.href=url.href;
+  }
+  overviewEl.hidden=view!=='overview';
+  listEl.hidden=view==='overview';
+  listEl.classList.toggle('study-compact',view==='compact');
+  if(view==='overview'){
+    listEl.replaceChildren();
+    ExamOverview.draw(overviewEl,filtered,isLiterature);
+    return;
+  }
   if(!filtered.length){
     listEl.innerHTML='<p class="status-text">沒有符合目前篩選條件的試題。</p>';
     return;
@@ -319,11 +344,17 @@ yearQuickNavEl.addEventListener('click',event=>{
   applyFilters();
   // Preserve the current position when switching years; don't jump unexpectedly.
 });
-document.querySelector('#compact').onclick=function(){
-  const compact=listEl.classList.toggle('study-compact');
-  this.setAttribute('aria-pressed',String(compact));
-  this.textContent=compact?'詳細列表':'精簡列表';
-};
+for(const [mode,id] of Object.entries(modes)){
+  document.getElementById(id).onclick=()=>{view=mode;applyFilters()};
+}
+overviewEl.addEventListener('click',event=>{
+  const row=event.target.closest('[data-control]');
+  if(!row)return;
+  const select=document.getElementById(row.dataset.control);
+  select.value=select.value===row.dataset.choice?'':row.dataset.choice;
+  applyFilters();
+  overviewEl.querySelector('summary')?.focus({preventScroll:true});
+});
 themeEl.onchange=formatEl.onchange=applyFilters;
 yearFilterEl.addEventListener('change',applyFilters);
 typeFilterEl.addEventListener('change',applyFilters);
