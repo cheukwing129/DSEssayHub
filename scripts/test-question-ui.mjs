@@ -28,6 +28,9 @@ function assertInlineScriptsParse(relative) {
   return html;
 }
 
+const studyContext = { window: {}, DSEHub: globalThis.DSEHub, URLSearchParams };
+vm.runInNewContext(read('learning.js'), studyContext);
+const { EssayStudy } = studyContext.window;
 const questionsHtml = assertInlineScriptsParse('questions.html');
 const articleHtml = assertInlineScriptsParse('article.html');
 const genreHtml = assertInlineScriptsParse('genre.html');
@@ -47,7 +50,7 @@ function renderTraining(articleId) {
   const index = articles.find(item => item.id === articleId);
   const content = { innerHTML: '' };
   const context = {
-    document: {}, content, back: {}, labels: {}, DSEHub: globalThis.DSEHub,
+    document: {}, EssayStudy, content, back: {}, labels: {}, DSEHub: globalThis.DSEHub,
     esc: globalThis.DSEHub.escapeHtml,
     getSafeReturnTarget: () => null,
     withRestoreFlag: value => value,
@@ -73,8 +76,9 @@ assert.deepEqual(renderTraining(106), renderTraining(107), '同題範文必須�
 // Questions without any essays still expose the same topic guidance through the question bank.
 const cardSource = questionsHtml.slice(questionsHtml.indexOf('function buildCard(q)'), questionsHtml.indexOf('function populateQuickYears()'));
 const noEssayQuestion = questions.find(item => item.year === '2026' && item.questionNumber === 'Q3');
+assert.equal(questions.filter(q => EssayStudy.type(q) === 'argumentative').length, 15);
 const cardContext = {
-  q: noEssayQuestion, DSEHub: globalThis.DSEHub, labels: {},
+  q: noEssayQuestion, EssayStudy, parseType: EssayStudy.type, isLiterature: false, DSEHub: globalThis.DSEHub, labels: {},
   esc: globalThis.DSEHub.escapeHtml,
   relatedArticleIds: () => [], articleHref: id => `article.html?id=${id}`
 };

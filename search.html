@@ -75,6 +75,7 @@
   <link rel="stylesheet" href="ui-refresh.css?v=20261012">
   <link rel="icon" type="image/png" href="/assets/brand/favicon.png?v=20261012-original">
   <meta name="theme-color" content="#FFF8EB">
+<link rel="stylesheet" href="learning.css">
 </head>
 <body>
 <a class="skip-link" href="#mainContent">跳至主要內容</a>
@@ -128,6 +129,7 @@
 </footer>
 
 <script src="site.js"></script>
+<script src="learning.js"></script>
 <script>
 
   const headingEl = document.getElementById('searchHeading');
@@ -178,7 +180,7 @@
     const rawFields = {
       metadata: [
         `篇章 ${article.id}`,
-        GENRE_LABELS[article.genre] || article.genre || '',
+        GENRE_LABELS[article.genre] || article.genre || '', EssayStudy.keywords(article.genre),
         themeNames,
         relatedText
       ].filter(Boolean).join(' · '),
@@ -243,7 +245,7 @@
       `${question.year}年`,
       question.questionNumber,
       question.questionFull || '',
-      question.questionType || '',
+      question.questionType || '', EssayStudy.keywords(EssayStudy.type(question)), ...EssayStudy.formats(question), ...(question.angles||[]),
       String(question.year).startsWith('文學') ? '中國文學科 文學創作' : ''
     ].join(' '));
   }
@@ -282,7 +284,7 @@
 
   function buildArticleCardHtml(article, themeNameById, questionFullByKey, terms) {
     const firstQuestion = (article.relatedQuestions || [])[0];
-    const meta = firstQuestion ? `${firstQuestion.year}年 ${firstQuestion.questionNumber}` : '年份／題號待補';
+    const meta = firstQuestion ? EssayStudy.source(firstQuestion) : '年份／題號待補';
     const title = firstQuestion
       ? (questionFullByKey[`${firstQuestion.year}_${firstQuestion.questionNumber}`] || '題目待補')
       : '題目待補';
@@ -309,7 +311,8 @@
     const articleIds = relatedArticleIdsFor(question, articles);
     const isLiterature = String(question.year).startsWith('文學');
     const links = articleIds.map(id => `<a href="article.html?id=${encodeURIComponent(id)}">查看篇章 ${String(id).padStart(2, '0')}</a>`);
-    if (isLiterature) {
+    links.unshift(`<a href="${esc(EssayStudy.link(question))}">查看審題分析 →</a>`);
+    if (isLiterature && question.sampleLinks?.length) {
       links.push(`<a href="questions.html?subject=literature&amp;year=${encodeURIComponent(question.year)}">${question.sampleLinks?.length ? '查看題目及考生示例' : '查看該年文學創作題目'}</a>`);
     }
     const linksHtml = links.join('') || '<span class="no-article">暫未有對應範文</span>';
@@ -319,7 +322,7 @@
         <div class="question-card-head">
           <span class="question-year">${esc(DSEHub.formatQuestionSourceYear(question.year))}</span>
           <span class="question-number">${esc(question.questionNumber)}</span>
-          <span class="question-type-tag">${esc(question.questionType || '題目')}</span>
+          <span class="question-type-tag">${esc(EssayStudy.names[EssayStudy.type(question)] || '題目')}</span>
         </div>
         <p class="question-full">${highlight(question.questionFull || '題目內容待補', terms)}</p>
         <div class="question-links">${linksHtml}</div>
@@ -330,7 +333,7 @@
   function buildTechniqueCardHtml(technique, terms) {
     const categoryClass = TECHNIQUE_CATEGORY_CLASS[technique.category] || 'cat-structure';
     return `
-      <a class="technique-card ${categoryClass}" href="techniques.html?highlight=${encodeURIComponent(technique.id)}">
+      <a class="technique-card ${categoryClass}" href="techniques.html?highlight=${encodeURIComponent(technique.id)}&amp;examples=1">
         <div class="technique-card-head">
           <span class="technique-name">${highlight(technique.name, terms)}</span>
           <span class="technique-category-tag">${esc(technique.category)}</span>
@@ -355,7 +358,7 @@
     }
 
     // 支援多個關鍵字（用空白分隔），全部命中才算符合，查詢邏輯是「AND」不是「OR」
-    const terms = normalize(trimmedQuery).split(/\s+/).filter(Boolean);
+    const terms = normalize(trimmedQuery).replace(/(\d{4})年?\s*(q[123])/g,'$1 $2').split(/\s+/).filter(Boolean);
 
     const exactQuery = normalize(trimmedQuery);
     const matchedArticles = articles
@@ -468,10 +471,18 @@
       if (!Array.isArray(searchIndex)) throw new Error('data/search-index.json 必須是陣列');
 
       const themeNameById = DSEHub.nameById(themes);
+      questions.forEach(q=>q.angles=EssayStudy.topics(q,articles).map(id=>themeNameById[id]));
+      const dynamic=searchIndex.find(x=>x.id===82);
+      if(dynamic)dynamic.techniques+=' 動靜結合';
       const questionFullByKey = DSEHub.questionTextByKey(questions);
       const searchIndexById = DSEHub.itemById(searchIndex);
 
-      renderResults(query, articles, questions, techniques, searchIndexById, themeNameById, questionFullByKey);
+      EssayStudy.searchFilters(summaryEl,questions,(include,active)=>{
+        const subset=questions.filter(include);
+        const allowed=new Set(subset.map(q=>q.year+'_'+q.questionNumber));
+        const works=articles.filter(a=>a.relatedQuestions.some(q=>allowed.has(q.year+'_'+q.questionNumber)));
+        renderResults(query,works,subset,active?[]:techniques,searchIndexById,themeNameById,questionFullByKey);
+      });
 
     } catch (error) {
       console.error(error);

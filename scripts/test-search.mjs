@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const siteScript = fs.readFileSync(path.join(root, 'site.js'), 'utf8');
+const learningScript = fs.readFileSync(path.join(root, 'learning.js'), 'utf8');
 const html = fs.readFileSync(path.join(root, 'search.html'), 'utf8');
 const script = [...html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/gi)]
   .map(match => match[1])
@@ -19,21 +20,26 @@ const dataByUrl = Object.fromEntries([
 async function search(query) {
   const elements = Object.fromEntries(['searchHeading', 'searchSummary', 'searchResults', 'errorBox']
     .map(id => [id, { textContent: '', innerHTML: '' }]));
+  elements.searchSummary.before = box => { elements.filters = box; };
+  const selects = [{}, {}, {}];
   const input = { value: '' };
   const document = {
+    createElement: () => ({ querySelectorAll: () => selects, querySelector: () => ({}) }),
     getElementById: id => elements[id] || null,
     querySelector: selector => selector === '.nav-search input[name="q"]' ? input : null
   };
   const fetch = async url => ({
     ok: Boolean(dataByUrl[url]),
     status: dataByUrl[url] ? 200 : 404,
-    json: async () => dataByUrl[url]
+    json: async () => structuredClone(dataByUrl[url])
   });
   const context = vm.createContext({
-    console, document, fetch, URLSearchParams, encodeURIComponent,
-    location: { search: `?q=${encodeURIComponent(query)}` }
+    console, document, fetch, URL, history: { replaceState() {} }, URLSearchParams, encodeURIComponent,
+    location: { href: `https://example.test/search.html?q=${encodeURIComponent(query)}`, search: `?q=${encodeURIComponent(query)}` }
   });
   new vm.Script(siteScript, { filename: 'site.js' }).runInContext(context);
+  context.window = context;
+  new vm.Script(learningScript, { filename: 'learning.js' }).runInContext(context);
   new vm.Script(script, { filename: 'search-inline.js' }).runInContext(context);
   await new Promise(resolve => setTimeout(resolve, 0));
   if (elements.errorBox.innerHTML) throw new Error(elements.errorBox.innerHTML);
@@ -58,6 +64,13 @@ for (const [query, expectedLink, expectedLabel] of cases) {
   );
   if (!results.includes(expectedLink) || !results.includes(expectedLabel) || !highlighted || !summary.startsWith('共找到 ')) {
     throw new Error(`搜尋「${query}」未產生預期結果。`);
+  }
+}
+
+for (const query of ['2026 論說文', '2026 議論文', '2026Q3']) {
+  const { results } = await search(query);
+  if (!results.includes('questions.html?year=2026&amp;question=Q3')) {
+    throw new Error('找不到指定審題連結：' + query);
   }
 }
 
