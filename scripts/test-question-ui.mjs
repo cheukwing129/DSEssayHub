@@ -229,7 +229,7 @@ function checkReadingSection(key, year, subject) {
     assert.ok(section.includes('src="' + q.imagePath + '"'));
   }
   const ids = papers.flatMap(q => q.relatedArticleIds);
-  assert.equal(section.match(/同題比較/g)?.length, papers.filter(q => q.relatedArticleIds.length > 1).length);
+  assert.equal(section.match(/同題比較/g)?.length ?? 0, papers.filter(q => q.relatedArticleIds.length > 1).length);
   assert.equal(section.match(/article\.html\?id=/g)?.length, ids.length * 2);
   for (const id of ids) {
     assert.ok(section.includes(outlines[id].title));
@@ -241,7 +241,7 @@ function checkReadingSection(key, year, subject) {
 for (const year of ['2012','2012pp','2013','2014','2015','2016','2017']) {
   checkReadingSection(year, year, '中文');
 }
-for (const year of [2026, 2025, 2024, 2023, 2022, 2021, 2020]) {
+for (const year of [2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019, 2018, 2017, 2016]) {
   checkReadingSection('lit' + year, '文學' + year, '文學');
 }
 const reading2018 = read('index.html').split('id="reading-2018"')[1].split('</section>')[0];
